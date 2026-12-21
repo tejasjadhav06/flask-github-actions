@@ -15,7 +15,7 @@ jobs:
     - uses: actions/checkout@v4
     - name: Build the Docker image
       id: build-docker-image
-      run: docker build . --file Dockerfile --tag ${{secrets.DOCKER_USERNAME}}/flask-github-action:latest
+      run: docker build . --file Dockerfile --tag ${{secrets.DOCKER_USERNAME}}/flask-github-actions:$GITHUB_RUN_NUMBER
     - name: Login to DockerHub
       id: docker-hub
       env: 
@@ -24,4 +24,4 @@ jobs:
       run: docker login -u $username -p $password
     - name: Push Docker Image
       id: docker-push
-      run: docker push ${{secrets.DOCKER_USERNAME}}/flask-github-action:latest 
+      run: docker push ${{secrets.DOCKER_USERNAME}}/flask-github-actions:$GITHUB_RUN_NUMBER
